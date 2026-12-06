@@ -1,23 +1,6 @@
 (function () {
   "use strict";
 
-  // Lock hero height to the initial viewport height. Otherwise the mobile
-  // address bar collapsing on scroll changes the viewport height and the
-  // hero background (background-size: cover) visibly zooms. Only re-lock
-  // when the width changes (rotation), not on toolbar show/hide.
-  (function lockHeroHeight() {
-    const root = document.documentElement;
-    let lastW = window.innerWidth;
-    const set = () => root.style.setProperty("--hero-h", window.innerHeight + "px");
-    set();
-    window.addEventListener("resize", () => {
-      if (window.innerWidth !== lastW) {
-        lastW = window.innerWidth;
-        set();
-      }
-    });
-  })();
-
   const data = window.WEDDING;
   if (!data) {
     console.error("[wedding] data.js not loaded");
@@ -415,7 +398,7 @@
   })();
 
   // ---------------------------------------------------------------
-  // Nav buttons (Kakao / Naver / T-Map)
+  // Nav buttons (Kakao / Naver)
   // ---------------------------------------------------------------
   (function renderNavButtons() {
     const root = document.querySelector('[data-component="nav-buttons"]');
@@ -435,12 +418,6 @@
         icon: "N",
         label: "네이버맵",
         url: `https://map.naver.com/v5/search/${encAddr}`,
-      },
-      {
-        cls: "nav-btn--tmap",
-        icon: "T",
-        label: "티맵",
-        url: `tmap://search?name=${encName}`,
       },
     ];
     buttons.forEach((b) => {

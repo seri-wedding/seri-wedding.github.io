@@ -29,7 +29,21 @@
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
   />
 
-  <link rel="stylesheet" href="styles.css?v=ivory26" />
+  <script>
+    // Lock hero height before first paint. Otherwise the mobile address bar
+    // showing/hiding (on load and on scroll) changes the viewport height and
+    // the hero background (background-size: cover) visibly zooms.
+    // Re-lock only when the width changes (rotation).
+    (function () {
+      var root = document.documentElement, lastW = window.innerWidth;
+      function set() { root.style.setProperty("--hero-h", window.innerHeight + "px"); }
+      set();
+      window.addEventListener("resize", function () {
+        if (window.innerWidth !== lastW) { lastW = window.innerWidth; set(); }
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=ivory27" />
 </head>
 <body>
   <div class="invitation">
@@ -249,6 +263,6 @@
   </script>
 
   <script src="data.js?v=30"></script>
-  <script src="script.js?v=26"></script>
+  <script src="script.js?v=27"></script>
 </body>
 </html>

@@ -96,7 +96,7 @@ button {
 .hero {
   position: relative;
   min-height: 100svh;
-  /* locked to the height at page load (set in script.js) so the Monet
+  /* locked to the height at page load (inline script in index.html) so the Monet
      background doesn't rescale when the mobile address bar hides on scroll */
   min-height: var(--hero-h, 100svh);
   padding: 64px var(--pad-x) 90px;
@@ -126,7 +126,8 @@ button {
   left: 0;
   right: 0;
   top: 0;
-  height: 74%;
+  /* fixed size (not % of hero) so late-loading fonts/photos can't rescale it */
+  height: calc(var(--hero-h, 100svh) * 0.74);
   z-index: 0;
   pointer-events: none;
   background: url("assets/monet-bridge.jpg") 50% 30% / cover no-repeat;
@@ -764,7 +765,7 @@ body.lightbox-open {
 .nav-buttons {
   margin-top: 16px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
   position: relative;
   z-index: 2;
@@ -802,10 +803,6 @@ body.lightbox-open {
 }
 .nav-btn--naver .nav-btn__icon {
   background: #03c75a;
-  color: var(--chalk);
-}
-.nav-btn--tmap .nav-btn__icon {
-  background: #ef4136;
   color: var(--chalk);
 }
 
