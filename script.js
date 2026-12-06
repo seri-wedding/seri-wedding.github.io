@@ -350,6 +350,15 @@
           showAt(current + (dx < 0 ? 1 : -1));
         }
       }, { passive: true });
+      // Block pinch-zoom while the lightbox is open (iOS Safari ignores touch-action for pinch in some versions)
+      lb.addEventListener("touchmove", (e) => {
+        if (e.touches.length > 1) e.preventDefault();
+      }, { passive: false });
+      ["gesturestart", "gesturechange"].forEach((ev) =>
+        document.addEventListener(ev, (e) => {
+          if (lb.classList.contains("show")) e.preventDefault();
+        }, { passive: false })
+      );
       document.addEventListener("keydown", (e) => {
         if (!lb.classList.contains("show")) return;
         if (e.key === "Escape") close();

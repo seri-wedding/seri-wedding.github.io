@@ -9,6 +9,7 @@ window.WEDDING = {
     mother: "김미정",
     accounts: [
       { holder: "서규원 (신랑)", bank: "신한은행", number: "110-625-163212" },
+      { holder: "서만석 (아버지)", bank: "국민은행", number: "063-05-0019-664" },
     ],
   },
 
@@ -60,7 +61,7 @@ window.WEDDING = {
 참석하시어 자리를 빛내주시기 바랍니다.`,
 
   // 메인 사진 (히어로)
-  mainPhoto: "photos/seri_main.jpg",
+  mainPhoto: "photos/seri_main.jpg?v=hd",
   // 메인 사진 확대 — scale: 배율(1 = 원본), x/y: 확대 기준점 (사람이 작게 나온 사진용)
   // 사진 바꾸면 이것도 같이 조정하거나 지우세요.
   heroZoom: { scale: 1.8, x: "52%", y: "70%" },
@@ -68,12 +69,12 @@ window.WEDDING = {
   // 갤러리 사진들 (메인 사진 제외) — photos/ 에 파일 넣고 여기에 한 줄씩 추가
   // ※ 파일 이름 대소문자까지 똑같이 (GitHub Pages 는 .JPG / .jpg 구분함)
   gallery: [
-    "photos/gallery-01.jpg",
-    "photos/gallery-02.jpg",
-    "photos/gallery-03.jpg",
-    "photos/gallery-05.jpg",
-    "photos/gallery-06.jpg",
-    "photos/gallery-09.jpg",
+    "photos/gallery-01.jpg?v=hd",
+    "photos/gallery-02.jpg?v=hd",
+    "photos/gallery-03.jpg?v=hd",
+    "photos/gallery-05.jpg?v=hd",
+    "photos/gallery-06.jpg?v=hd",
+    "photos/gallery-09.jpg?v=hd",
   ],
 
   // 카카오 공유 (실제 사용 시 og:image URL 채우기)
